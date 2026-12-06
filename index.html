@@ -1,23 +1,22 @@
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jean-Baptiste BOBANT's Portfolio</title>
-    <!-- Lien vers votre fichier CSS local (stable et pérenne) -->
+    <title>Jean-Baptiste Bobant — Machine Learning for Biology</title>
+    <meta name="description"
+        content="Jean-Baptiste Bobant — final-year engineering student at CentraleSupélec and M2 Mathematics for Life Sciences (École Polytechnique). Graph learning, multi-omics and drug discovery.">
     <link rel="stylesheet" href="style.css">
-    <!-- Configuration de la police Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
     <style>
-        /* Specific overrides for index.html if needed */
-        /* Bento Grid for 3 items */
         .bento-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 2.5rem;
-            max-width: 64rem;
+            gap: 2rem;
+            max-width: 72rem;
             margin: 0 auto;
         }
 
@@ -25,23 +24,11 @@
             .bento-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
-
-            /* Make the first item span 2 columns for a bento look with 3 items */
-            .bento-grid>.card:first-child {
-                grid-column: span 2;
-            }
-
-            /* Or alternatively, if you want 3 columns on large screens: */
         }
 
-        @media (min-width: 1024px) {
+        @media (min-width: 1100px) {
             .bento-grid {
                 grid-template-columns: repeat(3, 1fr);
-            }
-
-            .bento-grid>.card:first-child {
-                grid-column: auto;
-                /* Reset span */
             }
         }
     </style>
@@ -53,95 +40,315 @@
     <header>
         <nav class="container">
             <div class="logo">Jean-Baptiste BOBANT</div>
-            <div class="nav-links hidden-mobile">
-                <a href="#projects">Projects</a>
+            <div class="nav-links hidden-mobile" id="navLinks">
+                <a href="#research">Research</a>
                 <a href="#journey">Journey</a>
                 <a href="#skills">Skills</a>
-                <a href="#volunteering">Volunteering</a>
+                <a href="#volunteering">Beyond research</a>
                 <a href="#contact">Contact</a>
             </div>
-            <!-- Placeholder pour menu mobile -->
-            <div class="mobile-only" style="color: #4b5563; cursor: pointer;">Menu</div>
+            <button class="menu-toggle mobile-only" id="menuToggle" aria-expanded="false"
+                aria-controls="navLinks">Menu</button>
         </nav>
     </header>
 
     <main>
 
-        <!-- =========== Hero / Presentation =========== -->
+        <!-- =========== Hero =========== -->
         <section id="home" class="hero container">
             <img src="profile.jpeg" alt="Jean-Baptiste Bobant" class="profile-pic">
-            <h1>Hi, I'm Jean-Baptiste !</h1>
+            <p class="tagline">Machine learning &amp; mathematics for biology</p>
+            <h1>Hi, I'm Jean-Baptiste!</h1>
             <p>
-                Master of Engineering student at CentraleSupélec, Paris-Saclay University, passionate about Machine
-                Learning, Data Analysis, and Bioinformatics. I am eager to put my skills and passion to contribution in
-                impactful projects !
+                Final-year engineering student at <strong>CentraleSupélec</strong>, in a double degree with the
+                <strong>M2 Mathematics for Life Sciences</strong> at École Polytechnique / Université Paris-Saclay.
+                I work on graph learning, multi-omics and structure-based drug discovery — and I care as much about
+                evaluating what a model actually learns as about building it.
             </p>
+
+            <div class="hero-focus">
+                <span class="skill-tag">Graph neural networks</span>
+                <span class="skill-tag">Transformers</span>
+                <span class="skill-tag">Multi-omics</span>
+                <span class="skill-tag">Drug discovery</span>
+                <span class="skill-tag">Survival analysis</span>
+                <span class="skill-tag">Self-supervised learning</span>
+            </div>
+
+            <div class="availability">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>Looking for <strong>PhD positions</strong> at the intersection of mathematics, machine learning
+                    and biology.</span>
+            </div>
+
+            <div class="hero-cta">
+                <a href="#research" class="btn">See my research</a>
+                <a href="mailto:bobantjeanbaptiste@gmail.com" class="btn-outline">Get in touch</a>
+            </div>
         </section>
 
-        <!-- =========== Projects Section =========== -->
-        <!-- =========== Projects Section =========== -->
-        <section id="projects" class="container">
-            <h2>My Projects</h2>
-            <!-- Using bento-grid class defined in style block above for 3 items layout -->
+        <!-- =========== Research & Projects =========== -->
+        <section id="research" class="container section">
+            <span class="eyebrow">Selected work</span>
+            <h2>Research &amp; Projects</h2>
+            <p class="section-sub">
+                Three research threads — multi-omics representation learning, self-supervised learning on dynamic
+                graphs, and agent-orchestrated drug discovery — alongside earlier applied machine learning projects.
+            </p>
+
             <div class="bento-grid">
 
-                <!-- Project 1: Lung Tumor Segmentation (NEW) -->
+                <!-- MOGFormer -->
+                <div class="card">
+                    <div class="card-cover cover-teal" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v4.5m3-6.75v6.75" />
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="status status-done">Internship · IMBECU–CONICET</span>
+                        </div>
+                        <h3>MOGFormer: what a multi-omics graph transformer learns</h3>
+                        <p>
+                            A graph transformer over expression, copy number and methylation, with STRING and CollecTRI
+                            priors — and a prespecified evaluation asking what it really learns from 2,100+ breast
+                            cancer patients. Spoiler: copy-number burden and proliferation.
+                        </p>
+                        <div class="card-tags">
+                            <span class="skill-tag">Graph Transformer</span>
+                            <span class="skill-tag">Multi-omics</span>
+                            <span class="skill-tag">Survival</span>
+                        </div>
+                        <a href="mogformer.html" class="btn">See details</a>
+                    </div>
+                </div>
+
+                <!-- DOCKTEUR -->
+                <div class="card">
+                    <div class="card-cover cover-indigo" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="status status-wip">In development</span>
+                        </div>
+                        <h3>DOCKTEUR: agent-orchestrated drug discovery</h3>
+                        <p>
+                            A cached, reproducible pipeline mapping a disease name to prioritized targets and ranked
+                            docked ligands, with the agent deliberately confined to target triage and orchestration —
+                            and a conformal calibration layer on top of the affinity predictions.
+                        </p>
+                        <div class="card-tags">
+                            <span class="skill-tag">Molecular docking</span>
+                            <span class="skill-tag">LLM agents</span>
+                            <span class="skill-tag">Conformal prediction</span>
+                        </div>
+                        <a href="dockteur.html" class="btn">See details</a>
+                    </div>
+                </div>
+
+                <!-- SSL on dynamic graphs -->
+                <div class="card">
+                    <div class="card-cover cover-violet" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="status status-live">Ongoing · Inria OPIS</span>
+                        </div>
+                        <h3>Self-supervised learning on dynamic graphs</h3>
+                        <p>
+                            Benchmarking contrastive and generative self-supervised objectives on dynamic graphs, then
+                            designing a JEPA-style architecture for temporal patient-similarity graphs built from
+                            electronic health records.
+                        </p>
+                        <div class="card-tags">
+                            <span class="skill-tag">Dynamic graphs</span>
+                            <span class="skill-tag">JEPA</span>
+                            <span class="skill-tag">EHR / MIMIC</span>
+                        </div>
+                        <a href="ssl-graphs.html" class="btn">See details</a>
+                    </div>
+                </div>
+
+                <!-- Cell-type annotation -->
+                <div class="card">
+                    <img src="dna.jpg"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x400/a5f3fc/0891b2?text=Cell-Type+Annotation'"
+                        alt="Single-cell transcriptomics project illustration" class="card-img">
+                    <div class="card-content">
+                        <div class="card-meta">
+                            <span class="status status-done">Internship · University of Tokyo</span>
+                        </div>
+                        <h3>Cell-type annotation from single-cell mRNA</h3>
+                        <p>
+                            Feature selection for a semantic representation of cells: input length cut 2–3× while
+                            keeping 0.98+ classification accuracy, benchmarked against scGPT, Geneformer and CellFM on
+                            four datasets of up to 60k cells.
+                        </p>
+                        <div class="card-tags">
+                            <span class="skill-tag">Transformers</span>
+                            <span class="skill-tag">sc-mRNA</span>
+                            <span class="skill-tag">Benchmarking</span>
+                        </div>
+                        <a href="hvg.html" class="btn">See details</a>
+                    </div>
+                </div>
+
+                <!-- Lung tumor -->
                 <div class="card">
                     <img src="LungCancer.webp"
-                        onerror="this.src='https://placehold.co/600x400/a5f3fc/0891b2?text=Lung+Tumor+Project'"
-                        alt="Lung Tumor Segmentation project illustration" class="card-img">
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x400/a5f3fc/0891b2?text=Lung+Tumor+Project'"
+                        alt="Lung tumor segmentation project illustration" class="card-img">
                     <div class="card-content">
-                        <h3>Lung Tumor Segmentation</h3>
+                        <div class="card-meta">
+                            <span class="status status-done">Personal project</span>
+                        </div>
+                        <h3>Volumetric lung tumor segmentation</h3>
                         <p>
-                            Lung Tumor Segmentation from human CT scans using U-Net architecture with data augmentation
-                            and transfer learning to improve model performance.
+                            Tumor segmentation from 3D CT scans with a U-Net, handling severe class imbalance through
+                            weighted sampling and medical image augmentation.
                         </p>
+                        <div class="card-tags">
+                            <span class="skill-tag">U-Net</span>
+                            <span class="skill-tag">PyTorch Lightning</span>
+                            <span class="skill-tag">Medical imaging</span>
+                        </div>
                         <a href="Lung_tumor.html" class="btn">See details</a>
                     </div>
                 </div>
 
-                <!-- Project 2: Wine -->
+                <!-- Wine -->
                 <div class="card">
-                    <img src="vine.jpg"
-                        onerror="this.src='https://placehold.co/600x400/fca5a5/b91c1c?text=Wine+Project'"
-                        alt="Wine project illustration" class="card-img">
+                    <img src="vine.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/fca5a5/b91c1c?text=Wine+Project'"
+                        alt="Wine quality project illustration" class="card-img">
                     <div class="card-content">
-                        <h3>Wine Quality Prediction</h3>
+                        <div class="card-meta">
+                            <span class="status status-done">Course project · UTokyo</span>
+                        </div>
+                        <h3>Wine quality from meteorological conditions</h3>
                         <p>
-                            Deep Learning model (MLP) to predict wine quality based on meteorological and viticultural
-                            data bridging vintage quality and weather conditions.
+                            Scraping and standardizing viticultural and weather data, then reaching 80% macro-F1 with a
+                            fine-tuned multilayer perceptron linking vintage quality to growing-season climate.
                         </p>
+                        <div class="card-tags">
+                            <span class="skill-tag">Deep learning</span>
+                            <span class="skill-tag">Web scraping</span>
+                            <span class="skill-tag">PyTorch</span>
+                        </div>
                         <a href="wine.html" class="btn">See details</a>
-                    </div>
-                </div>
-
-                <!-- Project 3: Bioinformatics -->
-                <div class="card">
-                    <img src="dna.jpg"
-                        onerror="this.src='https://placehold.co/600x400/a5f3fc/0891b2?text=Bio-info+Project'"
-                        alt="Bioinformatics project illustration" class="card-img">
-                    <div class="card-content">
-                        <h3>Cell-Type Annotation</h3>
-                        <p>
-                            Interest of High Variable Genes for semantic genetic representation of cells (sc-mRNA) for
-                            cell-type annotation using Transformers.
-                        </p>
-                        <a href="hvg.html" class="btn">See details</a>
                     </div>
                 </div>
 
             </div>
         </section>
 
-        <!-- =========== Journey Section (Timeline) =========== -->
-        <section id="journey" class="container">
-            <!-- AJOUT: Marge supérieure supplémentaire pour séparer des projets -->
-            <h2 style="margin-top: 4rem;">My Journey</h2>
+        <!-- =========== Journey =========== -->
+        <section id="journey" class="container section">
+            <span class="eyebrow">Education &amp; experience</span>
+            <h2>My Journey</h2>
 
             <div class="timeline-wrapper">
                 <div class="timeline-border">
 
-                    <!-- Timeline Item 1 -->
+                    <!-- M2 MSV -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5z" />
+                            </svg>
+                        </div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">Sept 2026 - May 2027</span>
+                            <h3>M2 Mathematics for Life Sciences</h3>
+                            <h4>École Polytechnique, Institut Polytechnique de Paris / Université Paris-Saclay</h4>
+                            <p>
+                                Double degree alongside the CentraleSupélec engineering curriculum.<br>
+                                Relevant courses: Stochastic Processes, Deterministic Modeling, Biostatistics, Machine
+                                Learning &amp; Deep Learning for Life Sciences.
+                            </p>
+                            <div class="skills-tags">
+                                <span class="skill-tag">Stochastic Processes</span>
+                                <span class="skill-tag">Biostatistics</span>
+                                <span class="skill-tag">Modeling</span>
+                                <span class="skill-tag">R</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inria OPIS -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" />
+                                <path
+                                    d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" />
+                            </svg>
+                        </div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">Sept 2026 - Present</span>
+                            <h3>Master's Research Project</h3>
+                            <h4>CVN, CentraleSupélec / Inria OPIS — supervised by Prof. Fragkiskos D. Malliaros</h4>
+                            <p>
+                                • <strong>Benchmark:</strong> contrastive and generative self-supervised objectives on
+                                dynamic graphs, evaluated first on node classification.<br>
+                                • <strong>Model design:</strong> a JEPA-style architecture for temporal
+                                patient-similarity graphs built from electronic health records (MIMIC).
+                            </p>
+                            <div class="skills-tags">
+                                <span class="skill-tag">Self-supervised learning</span>
+                                <span class="skill-tag">Dynamic graphs</span>
+                                <span class="skill-tag">EHR</span>
+                                <span class="skill-tag">PyTorch Geometric</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- IMBECU -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd"
+                                    d="M6 2a2 2 0 00-2 2v1H2.5A1.5 1.5 0 001 6.5v8A1.5 1.5 0 002.5 16h15a1.5 1.5 0 001.5-1.5v-8A1.5 1.5 0 0017.5 5H16V4a2 2 0 00-2-2H6zM5 4h10v1H5V4zM2.5 7h15v7.5a.5.5 0 01-.5.5h-14a.5.5 0 01-.5-.5V7z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">Apr 2026 - Aug 2026</span>
+                            <h3>Research Intern</h3>
+                            <h4>IMBECU - CONICET, Mendoza, Argentina — supervised by Dr. F. C. M. Zoppino</h4>
+                            <p>
+                                • <strong>Model:</strong> built MOGFormer, a multi-omics graph transformer, on 2,100+
+                                patient records from TCGA-BRCA and METABRIC.<br>
+                                • <strong>Evaluation:</strong> benchmarked it against linear and tree baselines with
+                                prespecified protocols and corrected resampled tests.<br>
+                                • <strong>Outcome:</strong> survival analysis on relapse showing the high-risk group was
+                                fully explained by proliferation (HR 1.78 → 1.03).
+                            </p>
+                            <div class="skills-tags">
+                                <span class="skill-tag">Graph Transformer</span>
+                                <span class="skill-tag">Multi-omics</span>
+                                <span class="skill-tag">Survival analysis</span>
+                                <span class="skill-tag">Scientific writing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EY -->
                     <div class="timeline-item">
                         <div class="timeline-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
@@ -152,25 +359,27 @@
                         </div>
                         <div class="timeline-content">
                             <span class="timeline-date">Sept 2025 - Mar 2026</span>
-                            <h3>Intern Consultant in Data & AI</h3>
-                            <h4>EY Advisory - Financial Services</h4>
+                            <h3>Data &amp; AI Consulting Intern</h3>
+                            <h4>EY Advisory — Financial Services, Paris</h4>
                             <p>
-                                • <strong>Support:</strong> in big data project management, coordination, and
-                                oversight.<br>
-                                • <strong>Design & Implementation:</strong> of Machine Learning solutions from ideation
-                                to industrialization.
+                                • <strong>Cloud migration:</strong> helped design and automate a migration pipeline for
+                                a major French insurer, covering 10,000+ programs.<br>
+                                • <strong>Governance:</strong> implemented data lineage and supported data governance in
+                                a regulated insurance setting.<br>
+                                • <strong>ML delivery:</strong> designed a resume-to-RFP recommendation system matching
+                                consultant profiles to client proposals, and contributed to projects from feasibility
+                                analysis to industrialization.
                             </p>
                             <div class="skills-tags">
-                                <span class="skill-tag">Project Management</span>
-                                <span class="skill-tag">ML Modeling</span>
-                                <span class="skill-tag">Data Engineering</span>
-                                <span class="skill-tag">Rigor</span>
                                 <span class="skill-tag">Databricks</span>
+                                <span class="skill-tag">Data Engineering</span>
+                                <span class="skill-tag">Recommender systems</span>
+                                <span class="skill-tag">Project Management</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Timeline Item 2 -->
+                    <!-- UTokyo research -->
                     <div class="timeline-item">
                         <div class="timeline-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
@@ -181,25 +390,27 @@
                         </div>
                         <div class="timeline-content">
                             <span class="timeline-date">Mar 2025 - Aug 2025</span>
-                            <h3>Research Student</h3>
-                            <h4>Division of Health Medical Intelligence, The University of Tokyo</h4>
+                            <h3>Research Intern — JASSO Scholarship</h3>
+                            <h4>Division of Health Medical Intelligence, The University of Tokyo — supervised by Prof.
+                                Yao-zhong Zhang</h4>
                             <p>
-                                • <strong>Semantic Representation:</strong> genetic representation of cells (sc-mRNA)
+                                • <strong>Representation:</strong> semantic genetic representation of cells (sc-mRNA)
                                 for cell-type annotation using transformers.<br>
-                                • <strong>Performance:</strong> equivalent to current models with a lightweight
-                                architecture and reduced computational cost.
+                                • <strong>Efficiency:</strong> cut model input length 2–3× through feature selection
+                                while keeping 0.98+ classification accuracy.<br>
+                                • <strong>Benchmark:</strong> compared against scGPT, Geneformer and CellFM on four
+                                datasets of up to 60k cells.
                             </p>
                             <div class="skills-tags">
-                                <span class="skill-tag">Genomic</span>
-                                <span class="skill-tag">Research</span>
+                                <span class="skill-tag">Genomics</span>
                                 <span class="skill-tag">Transformers</span>
-                                <span class="skill-tag">LLM</span>
                                 <span class="skill-tag">sc-mRNA</span>
+                                <span class="skill-tag">Research</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Timeline Item 3 -->
+                    <!-- UTokyo exchange -->
                     <div class="timeline-item">
                         <div class="timeline-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
@@ -210,52 +421,53 @@
                         </div>
                         <div class="timeline-content">
                             <span class="timeline-date">Apr 2025 - Aug 2025</span>
-                            <h3>Semester of academic exchange</h3>
-                            <h4>The University of Tokyo - Information Science and Technology</h4>
+                            <h3>Semester of Academic Exchange</h3>
+                            <h4>The University of Tokyo — Information Science and Technology</h4>
                             <p>
-                                Relevant courses: Deep Learning for Perceptron, Advanced Machine Learning, Natural
+                                Relevant courses: Deep Learning for Perception, Advanced Machine Learning, Natural
                                 Language Processing, Advanced Data Analysis.
                             </p>
-                            <div>
+                            <div class="skills-tags">
                                 <span class="skill-tag">Deep Learning</span>
                                 <span class="skill-tag">NLP</span>
-                                <span class="skill-tag">Pytorch</span>
-                                <span class="skill-tag">Versatility</span>
+                                <span class="skill-tag">PyTorch</span>
+                                <span class="skill-tag">Japanese</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Timeline Item PEMS -->
+                    <!-- PEMS -->
                     <div class="timeline-item">
                         <div class="timeline-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                                <path fill-rule="evenodd"
-                                    d="M6 2a2 2 0 00-2 2v1H2.5A1.5 1.5 0 001 6.5v8A1.5 1.5 0 002.5 16h15a1.5 1.5 0 001.5-1.5v-8A1.5 1.5 0 0017.5 5H16V4a2 2 0 00-2-2H6zM5 4h10v1H5V4zM2.5 7h15v7.5a.5.5 0 01-.5.5h-14a.5.5 0 01-.5-.5V7z"
-                                    clip-rule="evenodd" />
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
                             </svg>
                         </div>
                         <div class="timeline-content">
-                            <span class="timeline-date">Jan 2024 - Present</span>
+                            <span class="timeline-date">Jan 2024 - 2025</span>
                             <h3>PEMS: Portable Emission Measurement System</h3>
-                            <h4>Laboratory EM2C, CNRS - Associated with CentraleSupélec</h4>
+                            <h4>Laboratoire EM2C, CNRS / CentraleSupélec — supervised by Prof. Christopher Betrancourt
+                            </h4>
                             <p>
-                                • <strong>Database construction:</strong> Collection and processing of laser extinction
+                                • <strong>Database construction:</strong> collection and processing of laser extinction
                                 measurements on a stationary flame.<br>
-                                • <strong>Volumetric measurement protocol:</strong> Writing and implementing a protocol
+                                • <strong>Volumetric measurement protocol:</strong> writing and implementing a protocol
                                 to map particle extinction in a flame.<br>
-                                • <strong>Experimental research:</strong> Analysis of soot emissions using advanced
-                                laser extinction techniques.
+                                • <strong>Experimental research:</strong> analysis of soot emissions using laser
+                                extinction techniques, toward a portable measurement system.
                             </p>
                             <div class="skills-tags">
                                 <span class="skill-tag">Data Acquisition</span>
-                                <span class="skill-tag">Data Processing</span>
+                                <span class="skill-tag">Signal Processing</span>
                                 <span class="skill-tag">Laser Extinction</span>
                                 <span class="skill-tag">Experimental Research</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Timeline Item 5 -->
+                    <!-- CentraleSupélec -->
                     <div class="timeline-item">
                         <div class="timeline-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
@@ -267,20 +479,23 @@
                         <div class="timeline-content">
                             <span class="timeline-date">Sept 2023 - May 2027</span>
                             <h3>Master of Engineering</h3>
-                            <h4>Centrale Supélec, Paris-Saclay University</h4>
+                            <h4>CentraleSupélec, Université Paris-Saclay — Life Sciences, Health &amp; Environment track
+                            </h4>
                             <p>
-                                Relevant courses: Advanced Mathematics, Modeling, Machine Learning, Statistics and
-                                Learning, Algorithms, Signal Processing.
+                                Relevant courses: Convergence and Probability, Statistics and Learning, Machine
+                                Learning, Partial Differential Equations, Signal Processing, Modeling, Biology &amp;
+                                Genomics.
                             </p>
-                            <div>
+                            <div class="skills-tags">
                                 <span class="skill-tag">Python</span>
                                 <span class="skill-tag">Machine Learning</span>
                                 <span class="skill-tag">Statistics</span>
+                                <span class="skill-tag">PDEs</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Timeline Item 6 -->
+                    <!-- CPGE -->
                     <div class="timeline-item">
                         <div class="timeline-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
@@ -291,10 +506,11 @@
                         </div>
                         <div class="timeline-content">
                             <span class="timeline-date">Sept 2021 - June 2023</span>
-                            <h3>Intensive study in Mathematics and Physics</h3>
+                            <h3>Intensive Study in Mathematics and Physics</h3>
                             <h4>Lycée Champollion, Grenoble</h4>
                             <p>
-                                Two years of highly intensive study of Mathematics and Physics (PCSI/PSI*).
+                                Two years of intensive preparation in Mathematics, Physics and Industrial Science
+                                (PCSI/PSI*), followed by the nationwide competitive entrance exams.
                             </p>
                         </div>
                     </div>
@@ -303,13 +519,26 @@
             </div>
         </section>
 
-        <!-- =========== Skills Section =========== -->
-        <section id="skills" class="container">
+        <!-- =========== Skills =========== -->
+        <section id="skills" class="container section">
+            <span class="eyebrow">Toolbox</span>
+            <h2>Skills &amp; Certifications</h2>
+
             <div class="skills-grid">
 
-                <!-- Certifications -->
                 <div>
-                    <h2 style="margin-top: 4rem;">Certifications</h2>
+                    <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:1.25rem;color:#111827;">Technical</h3>
+                    <ul class="skills-list">
+                        <li class="skill-item"><strong>Languages:</strong>&nbsp;Python, R, SQL, SAS</li>
+                        <li class="skill-item"><strong>ML / DL:</strong>&nbsp;PyTorch, PyTorch Geometric,
+                            scikit-learn, Lightning</li>
+                        <li class="skill-item"><strong>Data &amp; cloud:</strong>&nbsp;Spark, Databricks, Google
+                            Cloud Platform</li>
+                        <li class="skill-item"><strong>Workflow:</strong>&nbsp;Git, Linux / WSL2, CUDA, Docker</li>
+                    </ul>
+
+                    <h3 style="font-size:1.25rem;font-weight:800;margin:2.5rem 0 1.25rem 0;color:#111827;">
+                        Certifications</h3>
                     <ul class="skills-list">
                         <li class="skill-item">
                             <svg class="skill-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -318,6 +547,14 @@
                                     d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                             <span>Databricks Certified Data Engineer Associate</span>
+                        </li>
+                        <li class="skill-item">
+                            <svg class="skill-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>Google Cloud Platform: ML &amp; Data Engineer</span>
                         </li>
                         <li class="skill-item">
                             <svg class="skill-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -338,29 +575,38 @@
                     </ul>
                 </div>
 
-                <!-- Languages -->
                 <div>
-                    <h2 style="margin-top: 4rem;">Languages</h2>
+                    <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:1.25rem;color:#111827;">Research areas
+                    </h3>
+                    <ul class="skills-list">
+                        <li class="skill-item">Graph representation learning &amp; geometric deep learning</li>
+                        <li class="skill-item">Self-supervised learning and foundation models for biology</li>
+                        <li class="skill-item">Multi-omics integration and patient stratification</li>
+                        <li class="skill-item">Structure-based drug discovery</li>
+                        <li class="skill-item">Survival analysis &amp; uncertainty quantification</li>
+                    </ul>
+
+                    <h3 style="font-size:1.25rem;font-weight:800;margin:2.5rem 0 1.25rem 0;color:#111827;">Languages
+                    </h3>
                     <ul class="skills-list">
                         <li class="skill-item"><strong>French:</strong>&nbsp;Mother tongue</li>
-                        <li class="skill-item"><strong>English:</strong>&nbsp;Bilingual (C1 Cambridge)</li>
-                        <li class="skill-item"><strong>Italian:</strong>&nbsp;Limited professional proficiency</li>
-                        <li class="skill-item"><strong>Spanish:</strong>&nbsp;Intermediate</li>
-                        <li class="skill-item"><strong>Japanese:</strong>&nbsp;Intermediate-Beginner</li>
+                        <li class="skill-item"><strong>English:</strong>&nbsp;Advanced (C1 Cambridge)</li>
+                        <li class="skill-item"><strong>Italian:</strong>&nbsp;Intermediate</li>
+                        <li class="skill-item"><strong>Japanese:</strong>&nbsp;Intermediate</li>
+                        <li class="skill-item"><strong>Spanish:</strong>&nbsp;Beginner</li>
                     </ul>
                 </div>
 
             </div>
         </section>
 
-        <!-- =========== Volunteering Section =========== -->
-        <section id="volunteering" class="container">
-            <!-- AJOUT: Marge supérieure supplémentaire pour séparer de Skills -->
-            <h2 style="margin-top: 4rem;">Volunteering & Activities</h2>
+        <!-- =========== Volunteering =========== -->
+        <section id="volunteering" class="container section">
+            <span class="eyebrow">Outside the lab</span>
+            <h2>Beyond Research</h2>
             <div class="timeline-wrapper">
                 <div class="timeline-border">
 
-                    <!-- Timeline Item 1 -->
                     <div class="timeline-item">
                         <div class="timeline-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
@@ -370,25 +616,23 @@
                             </svg>
                         </div>
                         <div class="timeline-content">
-                            <span class="timeline-date">Dec 2023 - Present</span>
+                            <span class="timeline-date">Dec 2023 - 2025</span>
                             <h3>VP Communication</h3>
                             <h4>Magnum CentraleSupélec (Oenology Association)</h4>
                             <p>
-                                • <strong>Event Promotion:</strong> Promoting weekly tasting events (with domains like
-                                Château Lafite Rothschild, Yquem) to 3,000 students.<br>
-                                • <strong>Strategy:</strong> Designing and implementing communication strategies (social
-                                media, digital campaigns).
+                                • <strong>Event promotion:</strong> promoting weekly tasting events (with estates such
+                                as Château Lafite Rothschild and Yquem) to 3,000 students.<br>
+                                • <strong>Strategy:</strong> designing and implementing communication strategies across
+                                social media and digital campaigns.
                             </p>
                             <div class="skills-tags">
                                 <span class="skill-tag">Communication</span>
                                 <span class="skill-tag">Event Promotion</span>
-                                <span class="skill-tag">Social Media</span>
                                 <span class="skill-tag">Partnerships</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Timeline Item 2 -->
                     <div class="timeline-item">
                         <div class="timeline-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
@@ -398,20 +642,19 @@
                             </svg>
                         </div>
                         <div class="timeline-content">
-                            <span class="timeline-date">Nov 2023 - Present</span>
+                            <span class="timeline-date">Nov 2023 - 2025</span>
                             <h3>Treasurer</h3>
                             <h4>Help Out CentraleSupélec (Solidarity Association)</h4>
                             <p>
-                                • <strong>Activity Organization:</strong> Organizing weekly solidarity actions (e.g.,
-                                street patrols in Paris) for students.<br>
-                                • <strong>Financial Management:</strong> Managing finances, tracking expenses,
-                                developing budget forecasts, and coordinating grant applications.
+                                • <strong>Activity organization:</strong> organizing weekly solidarity actions, such as
+                                street patrols in Paris, for students.<br>
+                                • <strong>Financial management:</strong> managing finances, tracking expenses, building
+                                budget forecasts and coordinating grant applications.
                             </p>
                             <div class="skills-tags">
                                 <span class="skill-tag">Charity</span>
                                 <span class="skill-tag">Budgeting</span>
                                 <span class="skill-tag">Leadership</span>
-                                <span class="skill-tag">Fundraising</span>
                             </div>
                         </div>
                     </div>
@@ -425,7 +668,10 @@
     <!-- =========== Footer =========== -->
     <footer id="contact">
         <h2>Get in Touch</h2>
-        <p>I'm currently looking for new opportunities. Feel free to reach out!</p>
+        <p style="max-width:40rem;margin:0 auto 1rem auto;">
+            I'm looking for PhD positions at the intersection of mathematics, machine learning and biology — and I'm
+            always happy to talk about graph learning, multi-omics or drug discovery.
+        </p>
 
         <div class="footer-links">
             <a href="mailto:bobantjeanbaptiste@gmail.com" class="footer-link">
@@ -452,8 +698,28 @@
                 GitHub
             </a>
         </div>
-        <p class="footer-copy">&copy; 2024 Jean-Baptiste Bobant. All rights reserved.</p>
+        <p class="footer-copy">&copy; 2026 Jean-Baptiste Bobant. All rights reserved.</p>
     </footer>
+
+    <script>
+        (function () {
+            var toggle = document.getElementById('menuToggle');
+            var links = document.getElementById('navLinks');
+            if (!toggle || !links) return;
+            toggle.addEventListener('click', function () {
+                var open = links.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                toggle.textContent = open ? 'Close' : 'Menu';
+            });
+            links.addEventListener('click', function (e) {
+                if (e.target.tagName === 'A') {
+                    links.classList.remove('open');
+                    toggle.setAttribute('aria-expanded', 'false');
+                    toggle.textContent = 'Menu';
+                }
+            });
+        })();
+    </script>
 
 </body>
 

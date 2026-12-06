@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JB Bobant — DOCKTEUR: agent-orchestrated drug discovery</title>
+    <meta name="description"
+        content="DOCKTEUR: a cached, reproducible pipeline from a disease name to prioritized targets and ranked docked ligands, with conformal calibration on the affinity predictions.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <nav class="container">
+            <div class="logo">Jean-Baptiste BOBANT</div>
+            <div class="nav-links">
+                <a href="index.html" class="back-link"><span>&larr;</span> Back to portfolio</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="hero" class="project-hero">
+            <div class="container section">
+                <div class="project-meta">
+                    <span class="status status-wip">In development</span>
+                    <span class="status status-done">Personal research project</span>
+                    <span class="status status-done">Since Aug 2026</span>
+                </div>
+                <h1>DOCKTEUR</h1>
+                <p class="lede">
+                    An agent-orchestrated structure-based drug discovery pipeline: from a disease name to prioritized
+                    targets and ranked docked ligands, with the agent deliberately confined to triage and
+                    orchestration — and every scientific step a deterministic, cached, testable stage.
+                </p>
+            </div>
+        </section>
+
+        <!-- =========== Idea =========== -->
+        <section id="idea" class="container section">
+            <span class="eyebrow">Design principle</span>
+            <h2>Where the Agent Belongs</h2>
+            <div class="prose">
+                <p>
+                    Most "AI for drug discovery" demos let a language model narrate the whole pipeline. DOCKTEUR takes
+                    the opposite stance: <strong>the agent decides what to work on, never what the answer is.</strong>
+                    It reads evidence about a disease, triages candidate targets, sets budgets and sequences tool
+                    calls. Everything downstream — receptor preparation, docking, rescoring, benchmarking — is
+                    ordinary, deterministic, version-pinned code whose outputs are cached and whose provenance is
+                    recorded.
+                </p>
+                <p>
+                    That split is what makes the project falsifiable. The orchestration can be judged on whether it
+                    picks sensible targets within budget; the science can be judged on a benchmark that does not care
+                    how the stages were invoked. Each stage sits behind a typed contract, so a backend can be swapped
+                    without touching the rest: <code>DockingEngine</code> is a Protocol, and a CPU reference engine
+                    and a GPU engine both satisfy it.
+                </p>
+            </div>
+        </section>
+
+        <!-- =========== Pipeline =========== -->
+        <section id="pipeline" class="container section">
+            <span class="eyebrow">Architecture</span>
+            <h2>The Stages</h2>
+            <div class="stages">
+                <div class="stage">
+                    <h4>Target selection</h4>
+                    <p>From a disease name to candidate targets with their supporting evidence, assembled from public
+                        resources and triaged by the agent under an explicit budget.</p>
+                </div>
+                <div class="stage">
+                    <h4>Receptor preparation</h4>
+                    <p>Structure retrieval, chain and span selection, protonation and PDBQT conversion. Provenance is
+                        recorded at every step — which waters were discarded, which chain was kept, which pKa values
+                        were used — because these choices silently decide later results.</p>
+                </div>
+                <div class="stage">
+                    <h4>Docking</h4>
+                    <p>Two engines behind one Protocol: AutoDock Vina on CPU as the reproducible reference that CI
+                        tests, and Uni-Dock on GPU for scale. A cross-engine consistency test checks that the two
+                        agree in rank order rather than assuming they do.</p>
+                </div>
+                <div class="stage">
+                    <h4>CNN rescoring</h4>
+                    <p>GNINA rescores the poses with a learned scoring function, giving a second, independent ranking
+                        over the same compounds.</p>
+                </div>
+                <div class="stage">
+                    <h4>Co-folding rescoring</h4>
+                    <p>Boltz-2 rescores the top compounds, producing a third ranking from a different modelling
+                        regime. Run locally under an 8 GB VRAM budget, with domain trimming, reduced recycling and
+                        out-of-memory treated as a normal, handled event rather than a crash.</p>
+                </div>
+                <div class="stage">
+                    <h4>Benchmark harness</h4>
+                    <p>The milestone that decides whether any of it is credible: actives and property-matched decoys
+                        across several targets, scored per ranking tier, with bootstrap confidence intervals on every
+                        metric.</p>
+                </div>
+                <div class="stage">
+                    <h4>Agent layer, report and calibration</h4>
+                    <p>The orchestrator sequences the same tool functions under compound, VRAM and GPU-minute budgets,
+                        and emits a report carrying its full tool-call trace. On top, split-conformal prediction turns
+                        affinity point estimates into intervals with a target coverage.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========== Methodological choices =========== -->
+        <section id="choices" class="container section">
+            <span class="eyebrow">What makes it rigorous</span>
+            <h2>Methodological Choices</h2>
+
+            <div class="table-wrap">
+                <table class="data">
+                    <thead>
+                        <tr>
+                            <th>Choice</th>
+                            <th>Why</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Redock gate</strong> — the crystal ligand is redocked first and the run aborts
+                                unless symmetry-corrected RMSD &lt; 2 Å</td>
+                            <td>A screen against a badly prepared receptor produces confident nonsense. The gate fails
+                                loudly before any compute is spent, and a second control target localises the fault.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tiered library</strong> — positive controls, a focused kinase set, then a large
+                                property-filtered diversity set</td>
+                            <td>Known inhibitors must rank well or something is broken. The controls are a smoke test
+                                that runs before the expensive tiers.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Anti-target counter-screen</strong> against close homologs</td>
+                            <td>Selectivity against structurally similar kinases is the actual hard problem, and it is
+                                cheap once the GPU path exists.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Enrichment metrics with intervals</strong> — EF1%, EF5%, BEDROC, ROC-AUC, each
+                                bootstrapped</td>
+                            <td>A point estimate without an interval invites the obvious question. Decoy choice matters
+                                too: property-matched decoys, because classic sets carry documented biases that inflate
+                                measured performance.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Conformal calibration</strong> on the affinity predictions, with empirical
+                                coverage reported on a held-out split</td>
+                            <td>The distinctive part. Uncertainty quantification on structure-based affinity prediction
+                                is an open problem; a coverage plot says whether the stated 90% interval contains the
+                                truth 90% of the time.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Everything cached and resumable</strong>, dependencies pinned, engine and
+                                version recorded on every row</td>
+                            <td>Scores are only comparable within a scoring function. Recording which engine produced
+                                a row is what keeps a three-tier comparison honest.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="caveat">
+                <strong>Stated limitations, by design.</strong> Docking-score differences below about 1 kcal/mol are
+                not meaningful, so the counter-screen is a crude selectivity proxy and is labelled as one. Published
+                evaluations find Boltz-2's affinity predictions correlate only weakly to moderately with measured
+                potency on large screens, so it is used as a screening filter with known limitations, never as an
+                affinity measurement. A negative result on either point is a genuine contribution, and the benchmark
+                is built to be able to produce one.
+            </div>
+        </section>
+
+        <!-- =========== Stack =========== -->
+        <section id="stack" class="container section">
+            <span class="eyebrow">Tools</span>
+            <h2>Technical Stack</h2>
+            <div class="grid-2">
+                <div class="card" style="padding:2rem;">
+                    <h3 class="text-blue mb-4" style="font-size:1.25rem;font-weight:700;">Scientific</h3>
+                    <ul style="list-style:none;padding:0;line-height:1.9;color:#4b5563;">
+                        <li><strong>Docking:</strong> AutoDock Vina (CPU), Uni-Dock (GPU)</li>
+                        <li><strong>Rescoring:</strong> GNINA, Boltz-2</li>
+                        <li><strong>Cheminformatics:</strong> RDKit, Meeko, PDB2PQR / PROPKA, Biotite</li>
+                        <li><strong>Libraries:</strong> ChEMBL, ZINC-22 / Enamine in-stock</li>
+                    </ul>
+                </div>
+                <div class="card" style="padding:2rem;">
+                    <h3 class="text-blue mb-4" style="font-size:1.25rem;font-weight:700;">Engineering</h3>
+                    <ul style="list-style:none;padding:0;line-height:1.9;color:#4b5563;">
+                        <li><strong>Python</strong> with typed stage contracts and Protocols</li>
+                        <li><strong>uv</strong> for pinned, reproducible environments</li>
+                        <li><strong>WSL2 + CUDA</strong> for the GPU tier, Windows for CPU stages</li>
+                        <li><strong>GitHub Actions</strong> running the CPU reference path on every commit</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p style="text-align:center;color:#6b7280;margin-top:2.5rem;font-size:0.9375rem;">
+                Build in progress — benchmark numbers will be published here once the harness has run.
+                <a href="mailto:bobantjeanbaptiste@gmail.com" class="text-blue" style="font-weight:600;">Ask me about
+                    it</a>.
+            </p>
+        </section>
+
+    </main>
+
+    <footer id="contact">
+        <h2>Get in Touch</h2>
+        <div class="footer-links">
+            <a href="mailto:bobantjeanbaptiste@gmail.com" class="footer-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                </svg>
+                bobantjeanbaptiste@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/bobant-jean-baptiste" target="_blank" rel="noopener noreferrer"
+                class="footer-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                </svg>
+                LinkedIn
+            </a>
+            <a href="https://github.com/jbbobant" target="_blank" rel="noopener noreferrer" class="footer-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.109-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                </svg>
+                GitHub
+            </a>
+        </div>
+        <p class="footer-copy">&copy; 2026 Jean-Baptiste Bobant. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JB Bobant — Self-supervised learning on dynamic graphs</title>
+    <meta name="description"
+        content="Benchmarking self-supervised objectives on dynamic graphs and designing a JEPA-style model for temporal patient-similarity graphs. Research project at CVN CentraleSupélec / Inria OPIS.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <nav class="container">
+            <div class="logo">Jean-Baptiste BOBANT</div>
+            <div class="nav-links">
+                <a href="index.html" class="back-link"><span>&larr;</span> Back to portfolio</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="hero" class="project-hero">
+            <div class="container section">
+                <div class="project-meta">
+                    <span class="status status-live">Ongoing</span>
+                    <span class="status status-done">CVN CentraleSupélec / Inria OPIS</span>
+                    <span class="status status-done">Since Sept 2026</span>
+                </div>
+                <h1>Self-Supervised Learning on Dynamic Graphs</h1>
+                <p class="lede">
+                    Most self-supervised objectives for graphs were designed for static ones. This project asks which
+                    of them survive when the graph changes over time — and then builds a joint-embedding predictive
+                    architecture for temporal patient-similarity graphs derived from electronic health records.
+                </p>
+                <p style="margin-top:1.5rem;color:#6b7280;font-size:0.9375rem;">
+                    Master's research project, with Lucas Poncet · supervised by Prof. Fragkiskos D. Malliaros and
+                    Yelizaveta Falkouskaya
+                </p>
+            </div>
+        </section>
+
+        <!-- =========== Motivation =========== -->
+        <section id="motivation" class="container section">
+            <span class="eyebrow">Motivation</span>
+            <h2>Why Dynamic Graphs</h2>
+            <div class="prose">
+                <p>
+                    A patient's record is not a snapshot. Diagnoses, prescriptions and measurements arrive in an order
+                    that carries information, and two patients who look similar today may have arrived there along
+                    very different trajectories. Representing a cohort as a <strong>temporal graph</strong> — where
+                    nodes are patients and edges appear, strengthen and decay as records accumulate — keeps that order
+                    instead of averaging it away.
+                </p>
+                <p>
+                    The difficulty is supervision. Clinical labels are scarce, noisy and expensive, which is exactly
+                    the setting self-supervised learning was built for. But the objectives that work on static graphs
+                    make assumptions that time breaks: an augmentation that is harmless on a fixed graph can destroy
+                    the ordering that matters, and a contrastive pair drawn from two timestamps may not be a positive
+                    pair at all.
+                </p>
+            </div>
+        </section>
+
+        <!-- =========== Work =========== -->
+        <section id="work" class="container section">
+            <span class="eyebrow">Plan</span>
+            <h2>Two Phases</h2>
+            <div class="stages">
+                <div class="stage">
+                    <h4>Benchmark existing objectives — in progress</h4>
+                    <p>
+                        A controlled comparison of contrastive and generative self-supervised objectives on dynamic
+                        graphs, under a shared encoder, shared splits and shared evaluation code, so that differences
+                        can be attributed to the objective rather than to the implementation. The first evaluation
+                        task is <strong>node classification</strong>, and those runs are what we are working through
+                        at the moment.
+                    </p>
+                </div>
+                <div class="stage">
+                    <h4>A JEPA-style architecture for temporal patient graphs — next</h4>
+                    <p>
+                        Joint-embedding predictive architectures avoid reconstructing the input and instead predict
+                        the representation of one part of the data from another — an appealing fit for clinical
+                        trajectories, where reconstructing raw records is both hard and largely beside the point. The
+                        target application is temporal patient-similarity graphs built from MIMIC (PhysioNet).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========== Setup =========== -->
+        <section id="setup" class="container section">
+            <span class="eyebrow">Setup</span>
+            <h2>Experimental Design</h2>
+            <div class="table-wrap">
+                <table class="data">
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Choice</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Objective families</td>
+                            <td>Contrastive and generative self-supervised objectives adapted to the temporal setting
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>First evaluation task</td>
+                            <td>Node classification on frozen representations, so the probe measures the
+                                representation rather than the fine-tuning budget</td>
+                        </tr>
+                        <tr>
+                            <td>Target application</td>
+                            <td>Temporal patient-similarity graphs constructed from MIMIC (PhysioNet)</td>
+                        </tr>
+                        <tr>
+                            <td>Stack</td>
+                            <td>Python, PyTorch, PyTorch Geometric, with GPU runs on lab resources</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p style="text-align:center;color:#6b7280;margin-top:2.5rem;font-size:0.9375rem;">
+                The benchmark is currently running; results will be posted here once the node-classification sweep is
+                complete.
+                <a href="mailto:bobantjeanbaptiste@gmail.com" class="text-blue" style="font-weight:600;">Get in
+                    touch</a> if you'd like to talk about it in the meantime.
+            </p>
+        </section>
+
+    </main>
+
+    <footer id="contact">
+        <h2>Get in Touch</h2>
+        <div class="footer-links">
+            <a href="mailto:bobantjeanbaptiste@gmail.com" class="footer-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                </svg>
+                bobantjeanbaptiste@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/bobant-jean-baptiste" target="_blank" rel="noopener noreferrer"
+                class="footer-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                </svg>
+                LinkedIn
+            </a>
+            <a href="https://github.com/jbbobant" target="_blank" rel="noopener noreferrer" class="footer-link">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.109-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                </svg>
+                GitHub
+            </a>
+        </div>
+        <p class="footer-copy">&copy; 2026 Jean-Baptiste Bobant. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
